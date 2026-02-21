@@ -94,7 +94,7 @@ export function Programs() {
                   {/* Image */}
                   <div className="relative h-56 overflow-hidden">
                     <motion.div
-                      className="absolute inset-0 bg-cover bg-center"
+                      className="absolute inset-0 bg-contain bg-center"
                       style={{
                         backgroundImage: `url(${program.image})`,
                       }}

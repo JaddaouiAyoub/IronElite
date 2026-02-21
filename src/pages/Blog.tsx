@@ -15,7 +15,7 @@ export function Blog() {
 
   const filteredPosts = blogPosts.filter(post => {
     const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
+      post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = activeCategory === 'Tous' || post.category === activeCategory;
     return matchesSearch && matchesCategory;
   });
@@ -71,11 +71,10 @@ export function Blog() {
                 {categories.map((category) => (
                   <motion.button
                     key={category}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                      activeCategory === category
-                        ? 'bg-elite-red text-white'
-                        : 'bg-white/5 text-white/70 border border-white/10 hover:bg-white/10'
-                    }`}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${activeCategory === category
+                      ? 'bg-elite-red text-white'
+                      : 'bg-white/5 text-white/70 border border-white/10 hover:bg-white/10'
+                      }`}
                     onClick={() => {
                       setActiveCategory(category);
                       setCurrentPage(1);
@@ -103,10 +102,10 @@ export function Blog() {
                 transition={{ duration: 0.3 }}
               >
                 <div className="grid grid-cols-1 lg:grid-cols-2">
-                  <div 
+                  <div
                     className="h-64 lg:h-auto bg-cover bg-center"
                     style={{
-                      backgroundImage: `url('https://images.unsplash.com/photo-1581009146145-b5ef050c149a?q=80&w=1000&auto=format&fit=crop')`,
+                      backgroundImage: `url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop')`,
                     }}
                   />
                   <div className="p-8 lg:p-12 bg-elite-dark-secondary">
@@ -127,7 +126,7 @@ export function Blog() {
                     </p>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div 
+                        <div
                           className="w-10 h-10 rounded-full bg-cover bg-center"
                           style={{
                             backgroundImage: `url('https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=100&auto=format&fit=crop')`,
@@ -167,14 +166,18 @@ export function Blog() {
                     <motion.div
                       className="absolute inset-0 bg-cover bg-center"
                       style={{
-                        backgroundImage: `url('https://images.unsplash.com/photo-${
-                          post.id === '1' ? '1581009146145-b5ef050c149a' :
-                          post.id === '2' ? '1490645935967-10de6ba17061' :
-                          post.id === '3' ? '1517836357463-d25dfeac3438' :
-                          post.id === '4' ? '1571019613454-1cb2f99fd2bd' :
-                          post.id === '5' ? '1544367563-2311030f0cb9' :
-                          '1518611012118-696072aa579a'
-                        }?q=80&w=600&auto=format&fit=crop')`,
+                        backgroundImage: `url('${post.id === '1'
+                            ? "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop"
+                            : post.id === '2'
+                              ? "https://images.unsplash.com/photo-1498837167922-ddd27525d352?q=80&w=800&auto=format&fit=crop"
+                              : post.id === '3'
+                                ? "https://images.unsplash.com/photo-1546483875-ad9014c88eba?q=80&w=800&auto=format&fit=crop"
+                                : post.id === '4'
+                                  ? "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop"
+                                  : post.id === '5'
+                                    ? "https://images.unsplash.com/photo-1549576490-b0b4831ef60a?q=80&w=800&auto=format&fit=crop"
+                                    : "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop"
+                          }')`,
                       }}
                       whileHover={{ scale: 1.05 }}
                       transition={{ duration: 0.5 }}
@@ -248,15 +251,14 @@ export function Blog() {
               >
                 <ArrowRight className="w-5 h-5 rotate-180" />
               </motion.button>
-              
+
               {[...Array(totalPages)].map((_, i) => (
                 <motion.button
                   key={i}
-                  className={`w-10 h-10 flex items-center justify-center rounded-full text-sm font-medium transition-colors ${
-                    currentPage === i + 1
-                      ? 'bg-elite-red text-white'
-                      : 'bg-white/5 text-white/70 hover:bg-white/10'
-                  }`}
+                  className={`w-10 h-10 flex items-center justify-center rounded-full text-sm font-medium transition-colors ${currentPage === i + 1
+                    ? 'bg-elite-red text-white'
+                    : 'bg-white/5 text-white/70 hover:bg-white/10'
+                    }`}
                   onClick={() => setCurrentPage(i + 1)}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -264,7 +266,7 @@ export function Blog() {
                   {i + 1}
                 </motion.button>
               ))}
-              
+
               <motion.button
                 className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 text-white disabled:opacity-30"
                 onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}

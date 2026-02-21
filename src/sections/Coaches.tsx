@@ -48,13 +48,16 @@ export function Coaches() {
                     <motion.div
                       className="absolute inset-0 bg-cover bg-center"
                       style={{
-                        backgroundImage: `url('https://images.unsplash.com/photo-${
-                          index === 0 ? '1567013127542-490d757e51fc' :
-                          index === 1 ? '1594381898411-5e622c12e848' :
-                          index === 2 ? '1571019613454-1cb2f99fd2bd' :
-                          '1518611012118-696072aa579a'
-                        }?q=80&w=600&auto=format&fit=crop')`,
-                      }}
+  backgroundImage: `url('${
+    index === 0
+      ? "https://images.unsplash.com/photo-1599058917765-a780eda07a3e?q=80&w=600&auto=format&fit=crop"
+      : index === 1
+      ? "https://images.unsplash.com/photo-1546483875-ad9014c88eba?q=80&w=600&auto=format&fit=crop"
+      : index === 2
+      ? "https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=600&auto=format&fit=crop"
+      : "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=600&auto=format&fit=crop"
+  }')`,
+}}
                       whileHover={{ scale: 1.05 }}
                       transition={{ duration: 0.5 }}
                     />

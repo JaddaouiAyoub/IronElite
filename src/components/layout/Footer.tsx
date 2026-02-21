@@ -179,7 +179,7 @@ export function Footer() {
         <div className="container-premium py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-elite-muted-dark text-caption">
-              © 2024 IRON ELITE. Tous droits réservés.
+              © 2026 IRON ELITE. Tous droits réservés.
             </p>
             <div className="flex items-center gap-6">
               <Link to="#" className="text-elite-muted-dark text-caption hover:text-white transition-colors">
